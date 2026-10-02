@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Collapse } from "bootstrap";
+import profile from "../data/profile.js";
 
 const navItems = [
   ["Home", "home"],
@@ -12,6 +12,7 @@ const navItems = [
 
 function Navbar({ theme, onToggleTheme }) {
   const [activeSection, setActiveSection] = useState("home");
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -21,10 +22,12 @@ function Navbar({ theme, onToggleTheme }) {
       let current = "home";
       navItems.forEach(([, id]) => {
         const section = document.getElementById(id);
+
         if (section && window.scrollY >= section.offsetTop - 150) {
           current = id;
         }
       });
+
       setActiveSection(current);
     };
 
@@ -34,12 +37,7 @@ function Navbar({ theme, onToggleTheme }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const closeMobileMenu = () => {
-    const menu = document.getElementById("portfolioNavbar");
-    if (menu?.classList.contains("show")) {
-      window.bootstrap?.Collapse.getOrCreateInstance(menu).hide();
-    }
-  };
+  const closeMobileMenu = () => setMobileOpen(false);
 
   return (
     <nav
@@ -48,9 +46,16 @@ function Navbar({ theme, onToggleTheme }) {
       }`}
     >
       <div className="container">
-        <a className="navbar-brand brand-mark" href="#home" onClick={closeMobileMenu}>
+        <a
+          className="navbar-brand brand-mark"
+          href="#home"
+          onClick={closeMobileMenu}
+        >
           <span className="brand-symbol">&lt;/&gt;</span>
-          <span>Tharith<span className="brand-dot">.</span></span>
+          <span>
+            {profile.name}
+            <span className="brand-dot">.</span>
+          </span>
         </a>
 
         <div className="d-flex align-items-center gap-2 order-lg-3">
@@ -61,28 +66,38 @@ function Navbar({ theme, onToggleTheme }) {
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
             title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
           >
-            <i className={`bi ${theme === "light" ? "bi-sun-fill" : "bi-moon-stars-fill"}`} />
+            <i
+              className={`bi ${
+                theme === "light" ? "bi-sun-fill" : "bi-moon-stars-fill"
+              }`}
+            />
           </button>
 
           <button
             className="navbar-toggler"
             type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#portfolioNavbar"
             aria-controls="portfolioNavbar"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMobileOpen((open) => !open)}
           >
             <span className="navbar-toggler-icon" />
           </button>
         </div>
 
-        <div className="collapse navbar-collapse order-lg-2" id="portfolioNavbar">
+        <div
+          className={`collapse navbar-collapse order-lg-2 ${
+            mobileOpen ? "show" : ""
+          }`}
+          id="portfolioNavbar"
+        >
           <ul className="navbar-nav ms-auto align-items-lg-center">
             {navItems.map(([label, id]) => (
               <li className="nav-item" key={id}>
                 <a
-                  className={`nav-link ${activeSection === id ? "active" : ""}`}
+                  className={`nav-link ${
+                    activeSection === id ? "active" : ""
+                  }`}
                   href={`#${id}`}
                   onClick={closeMobileMenu}
                 >
