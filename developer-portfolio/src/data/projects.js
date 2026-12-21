@@ -26,7 +26,7 @@ const projects = [
     technologies: ["React JS", "Bootstrap", "JavaScript"],
     icon: "bi-window",
     visual: "visual-portfolio",
-    github: "https://github.com/coder-cmd99/portfolio_me.git",
+    github: "https://github.com/coder-cmd99/my_portfolio.git",
     demo: "http://localhost:5173/",
   },
 ];
