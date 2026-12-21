@@ -27,7 +27,7 @@ const projects = [
     icon: "bi-window",
     visual: "visual-portfolio",
     github: "https://github.com/coder-cmd99/my_portfolio.git",
-    demo: "http://localhost:5173/",
+    demo: "https://my-portfolio-sandy-two-38.vercel.app/",
   },
 ];
 
