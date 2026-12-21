@@ -6,7 +6,7 @@ const projects = [
     technologies: ["Kotlin", "Jetpack Compose", "MVVM", "Room"],
     icon: "bi-list-check",
     visual: "visual-todo",
-    github: "https://github.com/coder-cmd99/82-todo-app.git",
+    github: "",
     demo: "https://github.com/coder-cmd99/82-todo-app/releases/download/v1.0.0/app-debug-androidTest.apk",
   },
   {

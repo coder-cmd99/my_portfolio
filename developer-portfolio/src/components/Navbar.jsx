@@ -53,9 +53,6 @@ function Navbar({ theme, onToggleTheme }) {
     setActiveSection(id);
     closeMobileMenu();
     window.history.pushState(null, "", `#${id}`);
-
-    // Align the section heading below the fixed navbar so section padding
-    // doesn't look like a large blank gap after navigation.
     requestAnimationFrame(() => {
       const navbarHeight =
         document.querySelector(".site-navbar")?.offsetHeight || 80;
