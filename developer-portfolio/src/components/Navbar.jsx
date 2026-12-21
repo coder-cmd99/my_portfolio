@@ -20,11 +20,16 @@ function Navbar({ theme, onToggleTheme }) {
       setIsScrolled(window.scrollY > 16);
 
       let current = "home";
+
       navItems.forEach(([, id]) => {
         const section = document.getElementById(id);
 
-        if (section && window.scrollY >= section.offsetTop - 150) {
-          current = id;
+        if (section) {
+          const sectionTop = section.getBoundingClientRect().top;
+
+          if (sectionTop <= 150) {
+            current = id;
+          }
         }
       });
 
@@ -32,12 +37,38 @@ function Navbar({ theme, onToggleTheme }) {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+
     handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const closeMobileMenu = () => setMobileOpen(false);
+  const handleNavClick = (e, id) => {
+    e.preventDefault();
+
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    setActiveSection(id);
+    closeMobileMenu();
+    window.history.pushState(null, "", `#${id}`);
+
+    // Align the section heading below the fixed navbar so section padding
+    // doesn't look like a large blank gap after navigation.
+    requestAnimationFrame(() => {
+      const navbarHeight =
+        document.querySelector(".site-navbar")?.offsetHeight || 80;
+      const destination = target.querySelector(".section-heading") || target;
+      const targetPosition =
+        destination.getBoundingClientRect().top + window.scrollY - navbarHeight - 12;
+
+      window.scrollTo({
+        top: Math.max(0, targetPosition),
+        behavior: "smooth",
+      });
+    });
+  };
 
   return (
     <nav
@@ -49,7 +80,11 @@ function Navbar({ theme, onToggleTheme }) {
         <a
           className="navbar-brand brand-mark"
           href="#home"
-          onClick={closeMobileMenu}
+          onClick={() => {
+            setActiveSection("home");
+            closeMobileMenu();
+          }}
+          aria-label="Go to home"
         >
           <span className="brand-symbol">&lt;/&gt;</span>
           <span>
@@ -78,7 +113,9 @@ function Navbar({ theme, onToggleTheme }) {
             type="button"
             aria-controls="portfolioNavbar"
             aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              mobileOpen ? "Close navigation menu" : "Open navigation menu"
+            }
             onClick={() => setMobileOpen((open) => !open)}
           >
             <span className="navbar-toggler-icon" />
@@ -95,11 +132,10 @@ function Navbar({ theme, onToggleTheme }) {
             {navItems.map(([label, id]) => (
               <li className="nav-item" key={id}>
                 <a
-                  className={`nav-link ${
-                    activeSection === id ? "active" : ""
-                  }`}
+                  className={`nav-link ${activeSection === id ? "active" : ""}`}
                   href={`#${id}`}
-                  onClick={closeMobileMenu}
+                  onClick={(e) => handleNavClick(e, id)}
+                  aria-current={activeSection === id ? "page" : undefined}
                 >
                   {label}
                 </a>

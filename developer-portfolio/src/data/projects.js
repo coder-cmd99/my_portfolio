@@ -1,13 +1,13 @@
 const projects = [
   {
-    title: "Android E-Commerce App",
+    title: "Android Todo List App",
     description:
-      "An Android e-commerce application with product browsing, categories, app navigation, and API integration.",
-    technologies: ["Kotlin", "Jetpack Compose", "MVVM", "Retrofit"],
-    icon: "bi-phone",
-    visual: "visual-commerce",
-    github: "https://github.com/yourusername/android-ecommerce-app",
-    demo: "",
+      "An Android todo list application with task management, due dates, and local storage.",
+    technologies: ["Kotlin", "Jetpack Compose", "MVVM", "Room"],
+    icon: "bi-list-check",
+    visual: "visual-todo",
+    github: "https://github.com/coder-cmd99/82-todo-app.git",
+    demo: "https://github.com/coder-cmd99/82-todo-app/releases/download/v1.0.0/app-debug-androidTest.apk",
   },
   {
     title: "Café POS System",
@@ -16,7 +16,7 @@ const projects = [
     technologies: ["Java", "Java Swing", "MySQL", "JDBC"],
     icon: "bi-shop",
     visual: "visual-pos",
-    github: "https://github.com/yourusername/cafe-pos-system",
+    github: "https://github.com/coder-cmd99/JavaFinalProject.git",
     demo: "",
   },
   {
@@ -26,8 +26,8 @@ const projects = [
     technologies: ["React JS", "Bootstrap", "JavaScript"],
     icon: "bi-window",
     visual: "visual-portfolio",
-    github: "https://github.com/coder-cmd99/portfolio",
-    demo: "https://coder-cmd99.github.io/portfolio",
+    github: "https://github.com/coder-cmd99/portfolio_me.git",
+    demo: "http://localhost:5173/",
   },
 ];
 

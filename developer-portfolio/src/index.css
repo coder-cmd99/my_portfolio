@@ -165,9 +165,11 @@ a {
   font-weight: 800;
   color: var(--text);
   letter-spacing: -0.03em;
+  transition: color 180ms ease;
 }
 
 .brand-mark:hover,
+.brand-mark:focus-visible,
 .footer-brand:hover {
   color: var(--accent);
 }
@@ -190,7 +192,7 @@ a {
   color: var(--text-secondary);
   font-size: 0.9rem;
   font-weight: 600;
-  transition: color 180ms ease;
+  transition: color 180ms ease, transform 180ms ease;
 }
 
 .site-navbar .nav-link::after {
@@ -207,14 +209,22 @@ a {
   transition: transform 180ms ease;
 }
 
-.site-navbar .nav-link:hover,
-.site-navbar .nav-link.active {
+.site-navbar .navbar-nav .nav-link:hover,
+.site-navbar .navbar-nav .nav-link:focus-visible,
+.site-navbar .navbar-nav .nav-link.active {
   color: var(--accent);
 }
 
 .site-navbar .nav-link.active::after,
-.site-navbar .nav-link:hover::after {
+.site-navbar .nav-link:hover::after,
+.site-navbar .nav-link:focus-visible::after {
   transform: scaleX(1);
+}
+
+.site-navbar .navbar-nav .nav-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 .theme-toggle {
@@ -1361,18 +1371,20 @@ a.contact-item:hover {
   }
 
   .github-panel {
-    align-items: flex-start;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    align-items: start;
     padding: 28px;
     gap: 18px;
   }
 
   .github-copy {
-    flex-basis: calc(100% - 85px);
+    min-width: 0;
   }
 
   .github-button {
-    margin-left: 83px;
+    grid-column: 2;
+    justify-self: start;
   }
 }
 
@@ -1411,7 +1423,7 @@ a.contact-item:hover {
   }
 
   .hero-art-wrap {
-    min-height: 330px;
+    min-height: 300px;
   }
 
   .hero-profile-card {
@@ -1462,7 +1474,9 @@ a.contact-item:hover {
   }
 
   .github-panel {
+    grid-template-columns: 51px minmax(0, 1fr);
     padding: 23px;
+    gap: 14px;
   }
 
   .github-icon {
@@ -1472,20 +1486,25 @@ a.contact-item:hover {
     font-size: 1.6rem;
   }
 
-  .github-copy {
-    flex-basis: calc(100% - 70px);
-  }
-
   .github-copy h2 {
     font-size: 1.3rem;
   }
 
   .github-button {
-    margin-left: 0;
+    grid-column: 1 / -1;
+    justify-self: stretch;
   }
 
   .contact-form {
     padding: 21px;
+  }
+
+  .contact-form button[type="submit"] {
+    width: 100%;
+  }
+
+  .profile-card-footer {
+    flex-wrap: wrap;
   }
 
   .footer-main,
@@ -1519,4 +1538,12 @@ a.contact-item:hover {
     opacity: 1;
     transform: none;
   }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 90px;
 }
