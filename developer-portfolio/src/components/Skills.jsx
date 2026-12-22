@@ -10,7 +10,7 @@ function Skills() {
           <p>Technologies I have explored through coursework, practice, and personal projects.</p>
         </div>
 
-        <div className="row g-4">
+        <div className="row g-4 justify-content-center">
           {skillGroups.map((group, index) => (
             <div
               className="col-md-6 col-lg-4"

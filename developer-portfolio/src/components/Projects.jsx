@@ -36,7 +36,7 @@ function Projects() {
           <p>A selection of academic and personal projects I have worked on.</p>
         </div>
 
-        <div className="row g-4">
+        <div className="row g-4 justify-content-center">
           {projects.map((project, index) => (
             <div
               className="col-md-6 col-xl-4"

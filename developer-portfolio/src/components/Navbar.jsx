@@ -46,6 +46,7 @@ function Navbar({ theme, onToggleTheme }) {
   const closeMobileMenu = () => setMobileOpen(false);
   const handleNavClick = (e, id) => {
     e.preventDefault();
+    e.currentTarget.blur();
 
     const target = document.getElementById(id);
     if (!target) return;
