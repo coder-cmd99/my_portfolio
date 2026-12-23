@@ -267,6 +267,16 @@ a {
   filter: invert(1);
 }
 
+@media (max-width: 1199.98px) {
+  .site-navbar .navbar-collapse {
+    padding: 8px 0 14px;
+  }
+
+  .site-navbar .nav-link {
+    display: inline-block;
+  }
+}
+
 /* Hero */
 .hero-section {
   min-height: 740px;

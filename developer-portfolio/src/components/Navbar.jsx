@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import profile from "../data/profile.js";
 
 const navItems = [
@@ -14,20 +14,36 @@ function Navbar({ theme, onToggleTheme }) {
   const [activeSection, setActiveSection] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const clickedSection = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 16);
 
+      const hashSection = window.location.hash.slice(1);
+      if (navItems.some(([, id]) => id === hashSection)) {
+        setActiveSection(hashSection);
+        return;
+      }
+
+      if (clickedSection.current) {
+        setActiveSection(clickedSection.current);
+        return;
+      }
+
       let current = "home";
+      const activeLine =
+        (document.querySelector(".site-navbar")?.offsetHeight || 80) + 150;
 
       navItems.forEach(([, id]) => {
         const section = document.getElementById(id);
 
         if (section) {
-          const sectionTop = section.getBoundingClientRect().top;
+          const activeTarget =
+            section.querySelector(".section-heading") || section;
+          const sectionTop = activeTarget.getBoundingClientRect().top;
 
-          if (sectionTop <= 150) {
+          if (sectionTop <= activeLine) {
             current = id;
           }
         }
@@ -37,10 +53,20 @@ function Navbar({ theme, onToggleTheme }) {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    const resumeScrollTracking = () => {
+      clickedSection.current = null;
+      handleScroll();
+    };
+    window.addEventListener("wheel", resumeScrollTracking, { passive: true });
+    window.addEventListener("touchstart", resumeScrollTracking, { passive: true });
 
     handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wheel", resumeScrollTracking);
+      window.removeEventListener("touchstart", resumeScrollTracking);
+    };
   }, []);
 
   const closeMobileMenu = () => setMobileOpen(false);
@@ -51,6 +77,7 @@ function Navbar({ theme, onToggleTheme }) {
     const target = document.getElementById(id);
     if (!target) return;
 
+    clickedSection.current = id;
     setActiveSection(id);
     closeMobileMenu();
     window.history.pushState(null, "", `#${id}`);
@@ -70,7 +97,7 @@ function Navbar({ theme, onToggleTheme }) {
 
   return (
     <nav
-      className={`navbar navbar-expand-lg fixed-top site-navbar ${
+      className={`navbar navbar-expand-xl fixed-top site-navbar ${
         isScrolled ? "navbar-scrolled" : ""
       }`}
     >
@@ -91,7 +118,7 @@ function Navbar({ theme, onToggleTheme }) {
           </span>
         </a>
 
-        <div className="d-flex align-items-center gap-2 order-lg-3">
+        <div className="d-flex align-items-center gap-2 order-xl-3">
           <button
             type="button"
             className="theme-toggle"
@@ -121,12 +148,12 @@ function Navbar({ theme, onToggleTheme }) {
         </div>
 
         <div
-          className={`collapse navbar-collapse order-lg-2 ${
+          className={`collapse navbar-collapse order-xl-2 ${
             mobileOpen ? "show" : ""
           }`}
           id="portfolioNavbar"
         >
-          <ul className="navbar-nav ms-auto align-items-lg-center">
+          <ul className="navbar-nav ms-auto align-items-xl-center">
             {navItems.map(([label, id]) => (
               <li className="nav-item" key={id}>
                 <a
