@@ -12,6 +12,7 @@ const skillGroups = [
       "Jetpack Compose",
       "Material Design",
       "MVVM",
+      "Dependency Injection",
       "Retrofit",
       "Firebase",
     ],
